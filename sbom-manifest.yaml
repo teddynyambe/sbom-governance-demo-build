@@ -1,0 +1,19 @@
+# Read by the smg daemon (manifest collector). It describes this build environment.
+component:
+  name: uthp-hello
+  version_file: VERSION
+
+# What `make` produces.
+artifacts:
+  - build/uthp-hello
+
+# Where `make install` puts it. The installed version is this host's operating environment.
+installed:
+  path: ~/.local/bin/uthp-hello
+  version_file: ~/.local/share/uthp-hello/VERSION
+
+# bash is not built here. Its SBOM is requested from the site that builds it, by federated
+# query. "daily-server" must be the name of a peer added with `smg peer add`.
+dependencies:
+  - name: bash
+    from: daily-server
