@@ -1,4 +1,4 @@
-/* uthp-hello: a deliberately tiny tool for the UTHP image.
+/* yocto-hello: a deliberately tiny tool for a Yocto image.
  *
  * It does one thing: hand a one-line script to bash. That makes bash a real runtime dependency,
  * and bash is built somewhere else (the Yocto build site), which is the point of the demo: this
@@ -14,11 +14,11 @@
 
 int main(int argc, char **argv) {
     if (argc > 1 && strcmp(argv[1], "--version") == 0) {
-        printf("uthp-hello %s\n", VERSION);
+        printf("yocto-hello %s\n", VERSION);
         return 0;
     }
     execlp("bash", "bash", "-c",
-           "echo \"uthp-hello " VERSION " running under bash $BASH_VERSION\"", (char *)NULL);
-    perror("uthp-hello: bash is required");
+           "echo \"yocto-hello " VERSION " running under bash $BASH_VERSION\"", (char *)NULL);
+    perror("yocto-hello: bash is required");
     return 127;
 }

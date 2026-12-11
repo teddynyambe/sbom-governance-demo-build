@@ -3,21 +3,21 @@
 A deliberately small build environment for trying
 [sbom-meta-governance](https://github.com/teddynyambe/sbom-meta-governance).
 
-`uthp-hello` is a few lines of C, built with `make`. It hands a one-line script to **bash**,
+`yocto-hello` is a few lines of C, built with `make`. It hands a one-line script to **bash**,
 so bash is a real runtime dependency, and bash is built somewhere else: at the site that runs
 the Yocto build. This project's knowledge graph therefore has to obtain bash's SBOM from that
 site by federated query.
 
 ```
-uthp-hello 1.0.0  ──depends on──►  bash 5.2.x  ──►  base-files, libc6, libtinfo5, ...
+yocto-hello 1.0.0  ──depends on──►  bash 5.2.x  ──►  base-files, libc6, libtinfo5, ...
 (built here)                        (SBOM received from the build server, signature verified)
 ```
 
 ## Build
 
 ```bash
-make                 # build/uthp-hello
-./build/uthp-hello   # uthp-hello 1.0.0 running under bash ...
+make                 # build/yocto-hello
+./build/yocto-hello   # yocto-hello 1.0.0 running under bash ...
 make install         # installs to ~/.local (the "operating environment")
 make uninstall
 make clean
@@ -50,7 +50,7 @@ The full two-site walk-through is in the
 
 ```bash
 echo 1.1.0 > VERSION && make
-smg changes          # uthp-hello 1.0.0 -> 1.1.0
+smg changes          # yocto-hello 1.0.0 -> 1.1.0
 
 make install
 smg drift            # none
