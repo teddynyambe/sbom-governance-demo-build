@@ -59,8 +59,19 @@ echo 1.2.0 > VERSION && make
 smg drift            # built 1.2.0, installed 1.1.0
 ```
 
-When bash is rebuilt at a new version on the producer site, `smg changes` here shows
-`bash 5.2.21 -> 5.2.37` under `peer/<site>/bash` within the refresh interval.
+When bash is rebuilt at a new version on the producer site, this project keeps depending on
+the version it uses. Within the refresh interval `smg changes` shows the new version as an
+offer, with any vulnerability the producer's build reported for it:
+
+```
+offer/<site>/bash    <site> now builds bash 5.1; in use here: 5.2.21 (not adopted). Reported: CVE-2022-3715 (high 7.8)
+```
+
+```bash
+smg offers                                   # what is waiting for a decision
+smg adopt bash                               # depend on the offered version
+smg decline bash --reason "CVE-2022-3715"    # stay on the version in use
+```
 
 ## Licence
 
