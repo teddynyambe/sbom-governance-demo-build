@@ -76,3 +76,33 @@ smg decline bash --reason "CVE-2022-3715"    # stay on the version in use
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+## A second example: C and Python in one build environment
+
+[c-python/](c-python/) is one product made by two build systems:
+
+- `libfastsum`, a C library (compiled by `cc` into `build/libfastsum.so`);
+- `pysum`, a Python tool that calls the library through `ctypes` and uses one Python package
+  (`tabulate`, pinned in `requirements.txt`). Its installed launcher is a bash script, so it
+  also depends on bash, which comes from another site.
+
+```bash
+cd c-python
+make            # the library, the tool and a virtual environment with the Python package
+make run        # pysum 0.1.0 calling libfastsum 1.0.0
+make install    # under ~/.local: the operating environment
+```
+
+Each half has its own `sbom-manifest.yaml`. The daemon watches both, plus the requirements
+file, as one build environment by chaining three adapters:
+
+```bash
+smg init --site kali --san kali.demo --name fastsum \
+    --adapter manifest --manifest $PWD/libfastsum/sbom-manifest.yaml \
+    --adapter manifest --manifest $PWD/pysum/sbom-manifest.yaml \
+    --adapter python-requirements --param dir=$PWD/pysum
+```
+
+`pysum`'s manifest names its dependencies without versions; the chain links them to the
+versions the other adapters report. The full walk-through, including answering federated
+queries from another site, is in the backend's `docs/THIRD-SITE.md`.

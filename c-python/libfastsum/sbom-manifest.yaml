@@ -1,0 +1,13 @@
+# The C half of this build environment. Read by the smg daemon (manifest adapter).
+component:
+  name: libfastsum
+  version_file: VERSION
+
+# What `make` produces.
+artifacts:
+  - ../build/libfastsum.so
+
+# Where `make install` puts it.
+installed:
+  path: ~/.local/lib/libfastsum.so
+  version_file: ~/.local/share/libfastsum/VERSION

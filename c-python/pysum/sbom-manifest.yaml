@@ -1,0 +1,25 @@
+# The Python half of this build environment. Read by the smg daemon (manifest adapter).
+component:
+  name: pysum
+  version_file: VERSION
+
+# What `make` produces.
+artifacts:
+  - ../build/pysum.pyz
+
+# Where `make install` puts it.
+installed:
+  path: ~/.local/bin/pysum
+  version_file: ~/.local/share/pysum/VERSION
+
+dependencies:
+  # Built by the same `make`, from C. No version here: the chained manifest adapter for
+  # libfastsum reports it, and the daemon links the two.
+  - name: libfastsum
+  # A Python package. No version here either: the python-requirements adapter reads it from
+  # requirements.txt.
+  - name: tabulate
+  # The installed launcher is a bash script. bash is not built here; its SBOM is requested
+  # from the site that builds it. "daily-server" must be a peer added with `smg peer add`.
+  - name: bash
+    from: daily-server
