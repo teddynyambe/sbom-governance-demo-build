@@ -19,6 +19,8 @@ dependencies:
   # The Python package used to read the bus on the development machine. No version here
   # either: the python-requirements adapter reads the pin from requirements.txt.
   - name: python-can
+  # Needed by python-can 4.2.2 at import time (pkg_resources); also pinned in requirements.txt.
+  - name: setuptools
   # On the vehicle the agent runs on the platform image, which is built at another site.
   # These two are not built here; their SBOMs are requested from the site that builds them.
   # "daily-server" must be the name of a peer of this site.

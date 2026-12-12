@@ -131,7 +131,8 @@ make live             # canplayer sends the log to vcan0; the agent reads the bu
 
 `python-can` is pinned in `requirements.txt` to 4.2.2, the version the platform image ships
 as `python3-can`. The agent's manifest names both: the pin it is developed against, and the
-image's package it will run on, whose SBOM comes from the platform supplier.
+image's package it will run on, whose SBOM comes from the platform supplier. That release of
+python-can imports `pkg_resources`, so `setuptools` is pinned beside it.
 
 Watch it with smg. Each half has its own `sbom-manifest.yaml`; three chained adapters report
 them, plus the requirements file, as one build environment:
@@ -142,7 +143,7 @@ smg init --site kali-demo --san kali-demo.example.org --name telematics \
     --adapter manifest --manifest $PWD/telematics-agent/sbom-manifest.yaml \
     --adapter python-requirements --param dir=$PWD/telematics-agent
 smg service install
-smg show telematics-agent     # depends on bash, libj1939dec, python-can, python3-can
+smg show telematics-agent     # depends on bash, libj1939dec, python-can, python3-can, setuptools
 ```
 
 The manifest names `libj1939dec` and `python-can` without versions; the chain links them to

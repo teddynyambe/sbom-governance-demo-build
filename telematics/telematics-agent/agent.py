@@ -8,9 +8,12 @@ import ctypes
 import os
 import sys
 import time
+import warnings
 from pathlib import Path
 
-import can
+# python-can 4.2.2 loads its plug-ins through pkg_resources, which warns that it is deprecated.
+warnings.filterwarnings("ignore", message="pkg_resources is deprecated")
+import can  # noqa: E402
 
 VERSION = "@VERSION@"
 EEC1 = 61444
