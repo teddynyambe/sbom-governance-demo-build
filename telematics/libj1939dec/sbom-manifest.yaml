@@ -1,13 +1,13 @@
 # The C half of this build environment. Read by the smg daemon (manifest adapter).
 component:
-  name: libfastsum
+  name: libj1939dec
   version_file: VERSION
 
 # What `make` produces.
 artifacts:
-  - ../build/libfastsum.so
+  - ../build/libj1939dec.so
 
 # Where `make install` puts it.
 installed:
-  path: ~/.local/lib/libfastsum.so
-  version_file: ~/.local/share/libfastsum/VERSION
+  path: ~/.local/lib/libj1939dec.so
+  version_file: ~/.local/share/libj1939dec/VERSION

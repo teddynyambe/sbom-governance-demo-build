@@ -1,0 +1,28 @@
+# The Python half of this build environment. Read by the smg daemon (manifest adapter).
+component:
+  name: telematics-agent
+  version_file: VERSION
+
+# What `make` produces.
+artifacts:
+  - ../build/telematics-agent.pyz
+
+# Where `make install` puts it.
+installed:
+  path: ~/.local/bin/telematics-agent
+  version_file: ~/.local/share/telematics-agent/VERSION
+
+dependencies:
+  # Built by the same `make`, from C. No version here: the chained manifest adapter for
+  # libj1939dec reports it, and the daemon links the two.
+  - name: libj1939dec
+  # The Python package used to read the bus on the development machine. No version here
+  # either: the python-requirements adapter reads the pin from requirements.txt.
+  - name: python-can
+  # On the vehicle the agent runs on the platform image, which is built at another site.
+  # These two are not built here; their SBOMs are requested from the site that builds them.
+  # "daily-server" must be the name of a peer of this site.
+  - name: python3-can        # the image's build of python-can; requirements.txt is pinned to match it
+    from: daily-server
+  - name: bash               # the installed launcher is a bash script
+    from: daily-server

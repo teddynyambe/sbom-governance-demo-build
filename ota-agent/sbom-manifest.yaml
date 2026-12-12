@@ -1,0 +1,23 @@
+# Read by the smg daemon (manifest adapter). It describes this build environment.
+component:
+  name: ota-agent
+  version_file: VERSION
+
+# What `make` produces.
+artifacts:
+  - build/ota-agent
+
+# Where `make install` puts it. The installed version is this host's operating environment.
+installed:
+  path: ~/.local/bin/ota-agent
+  version_file: ~/.local/share/ota-agent/VERSION
+
+# None of these is built here. Each SBOM is requested from the site that builds the
+# component, by federated query. The names after "from:" must be peers of this site.
+dependencies:
+  - name: bash               # the install hooks run in bash, from the platform image
+    from: daily-server
+  - name: openssl            # verifies the bundle's signature and digest, from the platform image
+    from: daily-server
+  - name: telematics-agent   # the software this agent delivers to the vehicle
+    from: kali-demo
